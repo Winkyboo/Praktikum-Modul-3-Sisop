@@ -26,15 +26,137 @@ _One sunny morning, Budiman, an Informatics student, was assigned by his lecture
 
 - **Code:**
 
-  `put your answer here`
+  ### Mempersiapkan kernel linux
 
+  Langkah-langkah:
+  1. Perbarui perangkat lunak yang dibutuhkan untuk membuat os ini
+     ```bash
+     sudo apt -y update
+     sudo apt -y install qemu-system build-essential bison flex libelf-dev libssl-dev bc grub-common grub-pc libncurses-dev libssl-dev mtools grub-pc-bin xorriso tmux
+     ```
+  2. Buat direktori "osboot" dan pindah ke direktori tersebut
+     ```bash
+     mkdir -p osboot
+     cd osboot
+     ```
+  3. Mengunduh kode sumber kernel Linux versi 6.1.1. dan mengekstraknya ke dalam direktori `linux-6.1.1`.
+     ```bash
+     wget https://cdn.kernel.org/pub/linux/kernel/v6.x/linux-6.1.1.tar.xz
+     tar -xvf linux-6.1.1.tar.xz
+     cd linux-6.1.1
+     ```
+  4. Melakukan konfigurasi Kernel, dimulai dengan konfigurasi minimal menggunakan `make tinyconfig` kemudian dilanjutkan dengan konfigurasi lanjutan menggunakan `make menuconfig` dengan mengaktifkan fitur-fitur di bawah ini
+     ```bash
+     64-Bit Kernel
+     General Setup > Configure standard kernel features > Enable support for printk
+     General Setup > Configure standard kernel features > Enable futex support
+     General Setup > Initial RAM filesystem and RAM disk (initramfs/initrd) support
+     General Setup > Control Group Support
+     Enable the block layer > Legacy autoloading support
+     Enable the block layer > Partition type > Advanced Partition Selection
+     Device Drivers > Character devices > Enable TTY
+     Device Drivers > Character devices > Virtio console
+     Device Drivers > Character devices > /dev/mem virtual device support
+     Device Drivers > Network device support > Virtio Network Driver
+     Device Drivers > Serial Ata / Paralel ATA
+     Device Drivers > Block Devices > Virtio block driver
+     Device Drivers > Block Devices > loopback device support
+     Device Drivers > Block Devices > RAM block device support
+     Device Drivers > Virtio drivers
+     Device Drivers > Virtualization Drivers
+     Device Drivers > Generic  Driver Options > Maintain a devtmpfs at filesystems
+     Device Drivers > Generic Driver Options > Automount devtmpfs at /dev
+     Executable file formats > Kernel Support for ELF binaries
+     Executable file formats > Kernel Support scripts starting with #!
+     File Systems > FUSE support
+     File Systems > The extended 3 filesystem
+     File Systems > The extended 4 filesystem
+     File Systems > Second extended fs support
+     File Systems > Virtio Filesystem
+     File Systems > Kernel automounter support
+     File Systems > Pseudo File Systems > /proc file system support
+     File Systems > Pseudo File Systems > sysctl support
+     File Systems > Pseudo File Systems > sysfs file system support
+     Networking Support > Networking options > Unix domain sockets
+     Networking Support > Networking options > TCP/IP Networking
+     ```
+      Setelah selesai mengonfigurasi, simpan file konfigurasi `.config` dan melanjutkan ke langkah berikutnya.
+  
+  5. Kompilasi Kernel
+     ```bash
+     make -j$(nproc)
+     ```
+  6. Hasilkan file 'bzimage'
+     ```bash
+     cp arch/x86/boot/bzImage ..
+     ```
+
+  ### Busybox
+
+    Install busybox dengan melakukan command ini pada terminal
+    ```bash
+    sudo apt install -y busybox-static
+    ```
+    
 - **Explanation:**
 
-  `put your answer here`
+  1. Perintah update dan install paket
+     ```bash
+     sudo apt -y update
+     sudo apt -y install qemu-system build-essential bison flex libelf-dev libssl-dev bc grub-common grub-pc libncurses-dev mtools grub-pc-bin xorriso tmux
+     ```
+     Penjelasan:
+     - `sudo apt -y update` memperbarui daftar paket yang tersedia secara otomatis tanpa konfirmasi (-y).
+     - `sudo apt -y install qemu-system build-essential bison flex libelf-dev libssl-dev bc grub-common grub-pc libncurses-dev mtools grub-pc-bin xorriso tmux` menginstal paket-paket yang diperlukan untuk membangun kernel dan menjalankan emulator QEMU, termasuk compiler, pustaka, dan alat pendukung lainnya.
+
+  2. Membuat direktori
+     ```bash
+     mkdir -p osboot
+     cd osboot
+     ```
+     Penjelasan:
+     - `mkdir -p osboot` membuat direktori bernama osboot jika belum ada
+     - `cd osboot` masuk ke direktori tersebut
+    
+  3. ```bash
+     wget https://cdn.kernel.org/pub/linux/kernel/v6.x/linux-6.1.1.tar.xz
+     tar -xvf linux-6.1.1.tar.xz
+     cd linux-6.1.1
+     ```
+     Penjelasan:
+     - `wget` mengunduh file arsip kernel Linux versi 6.1.1
+     - `tar -xvf` mengekstrak isi arsip tersebut
+     - `cd linux-6.1.1` masuk ke folder hasil ekstrak
+    
+  4. - `make tinyconfig` membuat konfigurasi kernel minimal
+     - `make menuconfig` membuka menu konfigurasi interaktif untuk mengaktifkan fitur-fitur kernel yang diperlukan, seperti dukungan 64-bit, driver perangkat, sistem file, dan jaringan
+    
+  5. ```bash
+     make -j$(nproc)
+     ```
+     Penjelasan:
+     - `make` memulai proses kompilasi kernel
+     - `-j$(nproc)` menjalankan kompilasi secara paralel sesuai jumlah core CPU agar lebih cepat
+    
+  6. ```bash
+     cp arch/x86/boot/bzImage ..
+     ```
+     Penjelasan:
+     - Menyalin file kernel hasil kompilasi (bzImage) ke direktori atas untuk digunakan selanjutnya
+    
+  7. ```bash
+     sudo apt install -y busybox-static
+     ```
+     Penjelasan:
+     - Menginstal paket `busybox-static` yang menyediakan utilitas dasar Linux dalam satu executable statis, berguna untuk sistem operasi minimal.
+
 
 - **Screenshot:**
 
-  `put your answer here`
+  ![image](https://github.com/user-attachments/assets/8e135c6a-1239-4178-81ec-777b7a9c69d4)
+  ![image](https://github.com/user-attachments/assets/81716775-4785-41f8-b82b-a4d1488cce92)
+
+
 
 ### Soal 2
 
@@ -46,15 +168,77 @@ _One sunny morning, Budiman, an Informatics student, was assigned by his lecture
 
 - **Code:**
 
-  `put your answer here`
+  Langkah-langkah:
+
+  1. Pada terminal, di direktori osboot Masuk ke mode superuser
+     ```bash
+     sudo bash
+     ```
+     
+  2. Buat Direktori untuk Initramfs
+     ```bash
+     mkdir -p myramdisk/{bin,dev,proc,sys,tmp,sisop,etc,root,home/Budiman,guest,praktikan1,praktikan2}
+     ```
+
+  3. Salin File Device ke Direktori dev
+     ```bash
+     cp -a /dev/null myramdisk/dev
+     cp -a /dev/tty* myramdisk/dev
+     cp -a /dev/zero myramdisk/dev
+     cp -a /dev/console myramdisk/dev
+     ```
+
+  4. Salin BusyBox ke Direktori bin
+     ```bash
+     cp /usr/bin/busybox myramdisk/bin
+     cd myramdisk/bin
+     ./busybox --install .
+     ```
 
 - **Explanation:**
 
-  `put your answer here`
+  1. ```bash
+     sudo bash
+     ```
+     Penjelasan:
+     - `sudo` menjalankan perintah dengan hak akses administrator
+     - `bash` membuka shell baru dengan hak akses root agar bisa membuat direktori dan menyalin file sistem yang memerlukan izin khusus
+    
+  2. ```bash
+     mkdir -p myramdisk/{bin,dev,proc,sys,tmp,sisop,etc,root,home/Budiman,guest,praktikan1,praktikan2}
+     ```
+     Penjelasan:
+     - `mkdir` membuat direktori
+     - `-p` membuat seluruh jalur direktori sekaligus jika belum ada
+     - `myramdisk/{...}` menggunakan ekspansi brace untuk membuat beberapa subdirektori sekaligus di dalam folder myramdisk
+     - Direktori yang dibuat meliputi: `bin, dev, proc, sys, tmp, sisop` sesuai permintaan, serta beberapa direktori tambahan seperti `etc, root`, dan beberapa direktori user.
+    
+  3. ```bash
+     cp -a /dev/null myramdisk/dev
+     cp -a /dev/tty* myramdisk/dev
+     cp -a /dev/zero myramdisk/dev
+     cp -a /dev/console myramdisk/dev
+     ```
+     Penjelasan:
+     - `cp` menyalin file
+     - `-a` menjaga atribut file seperti permission, timestamp, dan symbolic link
+     - Menyalin device file penting seperti `null`, `tty*` (terminal devices), `zero`, dan `console` ke direktori `dev` di dalam `myramdisk`
+    
+  4. ```bash
+     cp /usr/bin/busybox myramdisk/bin
+     cd myramdisk/bin
+     ./busybox --install .
+     ```
+     Penjelasan:
+     - Menyalin executable BusyBox ke direktori `bin` di `myramdisk`
+     - `./busybox --install .` menjalankan BusyBox untuk membuat symlink ke berbagai utilitas dasar Unix/Linux di direktori saat ini (.)
 
 - **Screenshot:**
 
-  `put your answer here`
+  ![image](https://github.com/user-attachments/assets/fa2e5f27-abcc-4cd2-98d9-ee072b6ea8ba)
+  ![image](https://github.com/user-attachments/assets/d5830d64-b2e2-4459-8070-e5fad7863f4a)
+  ![image](https://github.com/user-attachments/assets/19042d65-4b58-4c5f-a9a2-38cbe7b3ee72)
+
 
 ### Soal 3
 
@@ -76,15 +260,65 @@ praktikan2:praktikan2
 
 - **Code:**
 
-  `put your answer here`
+  Langkah-langkah:
+
+  1. Buat password untuk masing-masing user
+     ```bash
+     openssl passwd -1 Iniroot
+     openssl passwd -1 PassBudi
+     openssl passwd -1 guest
+     openssl passwd -1 praktikan1
+     openssl passwd -1 praktikan2 
+     ```
+  2. Buat file passwd di direktori ~/osboot/myramdisk/etc
+     ```bash
+     root:$1$IX2Nq570$Vcm2C0NhPpaAp.IIi.sBT.:0:0:root:/root:/bin/sh
+     Budiman:$1$llyz1ucs$9lD2FEk75aDZouNHTHQu8.:1001:100:Budiman:/home/Budiman:/bin/sh
+     guest:$1$JYFZ1czh$uPVLjoQNVZVTKrX3L6Mtz1:1002:100:guest:/home/guest:/bin/sh
+     praktikan1:$1$4dJj9YuF$Me4h2APdQMRLBGiMyl/9s/:1003:100:praktikan1:/home/praktikan1:/bin/sh
+     praktikan2:$1$piwJjkZ9$sahhIDEPmnSkOfqryKObX.:1004:100:praktikan2:/home/praktikan2:/bin/sh
+     ```
+  3. Buat file group di direktori ~/osboot/myramdisk/etc
+     ```bash
+     root:x:0:
+     bin:x:1:root
+     sys:x:2:root
+     tty:x:5:root,Budiman,guest,praktikan1,praktikan2
+     disk:x:6:root
+     wheel:x:10:root,Budiman,guest,praktikan1,praktikan2
+     users:x:100:Budiman,guest,praktikan1,praktikan2
+     ```
+
+  4. Buat file init di direktori ~/osboot/myramdisk
+    ```bash
+     #!/bin/sh
+    /bin/mount -t proc none /proc
+    /bin/mount -t sysfs none /sys
+    while true
+    do
+        /bin/getty -L tty1 115200 vt100
+        sleep 1
+    done
+    exec /bin/sh
+   ```
+
 
 - **Explanation:**
 
-  `put your answer here`
-
+  1. ```bash
+     openssl passwd -1 Iniroot
+     openssl passwd -1 PassBudi
+     openssl passwd -1 guest
+     openssl passwd -1 praktikan1
+     openssl passwd -1 praktikan2 
+     ```
+     Penjelasan:
+     - `openssl passwd -1 <password>` menghasilkan hash password menggunakan algoritma MD5 (ditandai dengan opsi -1)
+  
 - **Screenshot:**
 
-  `put your answer here`
+  ![image](https://github.com/user-attachments/assets/14ec1380-a6b3-4b64-90ed-82b7fdf01c99)
+
 
 ### Soal 4
 
@@ -103,7 +337,18 @@ praktikan2:praktikan2
   ```
 - **Explanation:**
 
-  `put your answer here`
+  ```bash
+  chown 0:0 /root
+  chmod 700 /root
+  ```
+  Penjelasan:
+  - `chown` adalah perintah untuk mengubah kepemilikan file atau direktori
+  - `0:0` berarti mengubah pemilik (owner) dan grup (group) menjadi user dengan UID 0 dan GID 0, yaitu user root dan grup root
+  - `chmod` mengubah hak akses (permissions) file atau direktori
+  - `700` berarti:
+    - `7` untuk pemilik (owner): baca (4) + tulis (2) + eksekusi (1) = 7 (akses penuh)
+    - `0` untuk grup: tidak ada akses
+    - `0` untuk pengguna lain: tidak ada akses
 
 - **Screenshot:**
 
@@ -123,7 +368,7 @@ praktikan2:praktikan2
 
 - **Code:**
 
-  ## Pada active direktori ~/osboot/myramdisk/home, di terminal lakukan command ini
+  Pada active direktori ~/osboot/myramdisk/home, di terminal lakukan command ini
   ```
   chown 1001:100 /Budiman
   chown 1002:100 /guest
@@ -136,11 +381,32 @@ praktikan2:praktikan2
   ```
 - **Explanation:**
 
-  `put your answer here`
+  ```bash
+  chown 1001:100 /Budiman
+  chown 1002:100 /guest
+  chown 1003:100 /praktikan1
+  chown 1004:100 /praktikan2
+
+  chmod 700 /Budiman
+  chmod 700 /guest
+  chmod 700 /praktikan1
+  chmod 700 /praktikan2 
+  ```
+  Penjelasan:
+  - chown mengubah kepemilikan direktori.
+  - <UID> adalah User ID dari user yang bersangkutan (misalnya 1001 untuk Budiman).
+  - <GID> adalah Group ID, di sini menggunakan 100 yang sesuai dengan grup users pada konfigurasi sebelumnya.
+  - Contohnya, chown 1001:100 /Budiman menjadikan user dengan UID 1001 dan grup 100 sebagai pemilik direktori /Budiman.
+  - chmod mengatur hak akses direktori.
+  - `700` berarti:
+    - `7` untuk pemilik (owner): baca (4) + tulis (2) + eksekusi (1) = 7 (akses penuh)
+    - `0` untuk grup: tidak ada akses
+    - `0` untuk pengguna lain: tidak ada akses
+
 
 - **Screenshot:**
 
-  # User hanya bisa mengakses dirinya sendiri dan tidak bisa mengakses user lain
+  User hanya bisa mengakses dirinya sendiri dan tidak bisa mengakses user lain
   ![image](https://github.com/user-attachments/assets/8e0fa0c5-c57e-45c6-bb3f-7517e52f8b8f)
   ![image](https://github.com/user-attachments/assets/6e3be615-51d6-4ecd-bdb0-b9d95ea66d70)
 
@@ -156,17 +422,17 @@ praktikan2:praktikan2
 
 - **Code:**
 
-  ## Pergi ke website https://www.asciiart.eu/text-to-ascii-art, lalu pilih jenis font yang diinginkan, setelah itu copy text to clipboard.
+  Pergi ke website https://www.asciiart.eu/text-to-ascii-art, lalu pilih jenis font yang diinginkan, setelah itu copy text to clipboard.
   Setelah itu, pada direktori
   ```
   cd ~/osboot/myramdisk/etc
   ```
-  ## Buat dua file bernama "profile"(nama ini harus "profile") dan "wackyboo"(nama ini bebas)       
+  Buat dua file bernama `profile`(nama ini harus `profile`) dan `wackyboo`(nama ini bebas, tidak harus sama)       
   ```
   touch profile
   touch wackyboo
   ```
-  ## Pada file "wackyboo", paste text yang sudah dicopy dari ascii art generator tadi.
+  Pada file `wackyboo`, paste text yang sudah dicopy dari ascii art generator tadi.
   Lalu, edit file "profile" menjadi seperti ini
   ```
   #!/bin/bash
@@ -177,7 +443,25 @@ praktikan2:praktikan2
   
 - **Explanation:**
 
-  `put your answer here`
+  1. ```bash
+     cd ~/osboot/myramdisk/etc
+     touch profile
+     touch wackyboo
+     ```
+     Penjelasan:
+     - `touch profile` membuat file bernama profile yang akan berisi script untuk menampilkan banner saat login
+     - `touch wackyboo` membuat file wackyboo (nama bebas) yang akan berisi ASCII Art hasil generate
+    
+  2. ```bash
+     #!/bin/bash
+     clear
+     cat /etc/wackyboo
+     ```
+     Penjelasan:
+     - `#!/bin/bash` menandakan file ini adalah script shell
+     - `clear` membersihkan layar terminal agar tampilan bersih
+     - `cat /etc/wackyboo` menampilkan isi file ASCII Art sebagai banner
+     - File `profile` ini bisa dijalankan otomatis saat user login, misalnya dengan mengeksekusi source `/etc/profile` atau mengatur shell login untuk memanggil file ini
 
 - **Screenshot:**
 
@@ -189,6 +473,8 @@ praktikan2:praktikan2
 
   Tampilan saat login user
   ![image](https://github.com/user-attachments/assets/19fbc729-88be-475c-80fd-03ae44c29bff)
+
+  Dapat terlihat banner `Welcome to OS'25` sudah muncul ketika user login
 
 
 ### Soal 7
@@ -211,7 +497,20 @@ praktikan2:praktikan2
 
 - **Explanation:**
 
-  `put your answer here`
+  ```bash
+  #!/bin/bash
+  clear
+  cat /etc/wackyboo
+  echo "Helloo $(whoami)"
+  ```
+  Penjelasan:
+  - `#!/bin/bash` menandakan bahwa file ini adalah skrip shell yang dijalankan menggunakan Bash
+  - `clear` membersihkan layar terminal agar tampilan lebih rapi sebelum menampilkan banner dan pesan
+  - `cat /etc/wackyboo` menampilkan isi file wackyboo yang berisi ASCII Art banner "Welcome to OS'25"
+  - `echo "Helloo $(whoami)"`:
+    - `echo` digunakan untuk menampilkan teks ke terminal
+    - `$(whoami)` menjalankan perintah whoami yang mengembalikan nama user yang sedang login
+
 
 - **Screenshot:**
 
@@ -219,7 +518,9 @@ praktikan2:praktikan2
   ![image](https://github.com/user-attachments/assets/1c311973-9228-444b-869c-932dd526d14f)
 
   Tampilan saat login user
-  
+  ![image](https://github.com/user-attachments/assets/0fb46f22-52cf-438a-8ab7-0f7771258fc0)
+
+  Dapat terlihat muncul kalimat bertuliskan `Helloo [user]` ketika user tertentu login 
   
 
 ### Soal 8
@@ -232,15 +533,83 @@ praktikan2:praktikan2
 
 - **Code:**
 
-  ## 
+  Kembali ke direktori ~/osboot/myramdisk, edit file "init" menjadi seperti ini
+  ```bash
+  #!/bin/sh
+  hostname Wackyboo
+  /bin/mount -t proc none /proc
+  /bin/mount -t sysfs none /sys
+  while true
+  do
+    /bin/getty -L tty1 115200 vt100
+    sleep 1
+  done
+  exec /bin/sh
+  ```
+
+  Lalu edit file "Profile" di direktori ~/osboot/myramdisk/etc menjadi seperti ini
+  ```bash
+  #!/bin/bash
+  clear
+  cat /etc/wackyboo
+  echo "Helloo $(whoami)"
+  export PS1="\[\033[01;32m\]\u@\h:\w\$ \[\033[00m\]"
+  ```
+
 
 - **Explanation:**
 
-  `put your answer here`
+  1. ```bash
+     #!/bin/sh
+     hostname Wackyboo
+     /bin/mount -t proc none /proc
+     /bin/mount -t sysfs none /sys
+     while true
+     do
+       /bin/getty -L tty1 115200 vt100
+       sleep 1
+     done
+     exec /bin/sh
+     ```
+     Penjelasan:
+     - `hostname Wackyboo` mengatur nama host sistem menjadi "Wackyboo" yang akan muncul di prompt terminal dan informasi sistem
+     - `baris mount /proc dan /sys` memasang filesystem virtual penting agar kernel dan sistem dapat beroperasi dengan baik
+     - Loop `while true` menjalankan `getty` pada terminal tty1 dengan baud rate 115200 dan tipe terminal vt100
+     - `getty` bertugas menampilkan prompt login dan menerima input user
+    
+  2. ```bash
+     #!/bin/bash
+     clear
+     cat /etc/wackyboo
+     echo "Helloo $(whoami)"
+     export PS1="\[\033[01;32m\]\u@\h:\w\$ \[\033[00m\]"
+     ```
+     Penjelasan:
+     - `clear` membersihkan layar terminal agar tampilan bersih
+     - `cat /etc/wackyboo` menampilkan banner ASCII art yang sudah dibuat sebelumnya
+     - `echo "Helloo $(whoami)"` menampilkan sambutan dengan nama user yang sedang login
+     - export PS1="..." mengatur variabel lingkungan PS1 yang menentukan tampilan prompt shell Bash. Penjelasan kode warna dan format:
+       - `$$\033[01;32m$$` mengatur warna teks menjadi hijau terang (bold green)
+       - `\u` menampilkan username user
+       - `@` karakter '@' literal
+       - `\h` menampilkan hostname 
+       - `:` karakter ':' literal
+       - `\w` menampilkan direktori kerja saat ini (full path)
+       - `\$` menampilkan $ untuk user biasa atau # untuk root
+       - `$$\033[00m$$` reset warna ke default
+
 
 - **Screenshot:**
 
-  `put your answer here`
+  Isi file init
+  ![image](https://github.com/user-attachments/assets/a9e48530-b47b-4a55-9e38-8aed9b8745ec)
+
+  Tampilan di os
+  ![image](https://github.com/user-attachments/assets/3a5edbf4-288a-4dc0-bc55-feac7869e6f9)
+  Bisa dilihat tampilan sistem operasi sudah terlihat mirip dengan tampilan terminal di ubuntu 
+
+
+
 
 ### Soal 9
 
@@ -252,16 +621,53 @@ praktikan2:praktikan2
 
 - **Code:**
 
-  `put your answer here`
+  Langkah-langkah:
 
+  1. Clone repository text editor budiman
+     ```bash
+     git clone https://github.com/morisab/budiman-text-editor.git
+     cd budiman-text-editor
+     ```
+  2. Compile program
+     ```bash
+     g++ -static main.cpp -o budiman
+     ```
+  3. Menyalin file text editor tersebut ke direktori ~/osboot/myramdisk/bin
+     ```bash
+     cp Budiman ~/osboot/myramdisk/bin
+     ```
 - **Explanation:**
 
-  `put your answer here`
+  1. ```bash
+     git clone https://github.com/morisab/budiman-text-editor.git
+     cd budiman-text-editor
+     ```
+     Penjelasan:
+     - `git clone` mengunduh seluruh kode sumber text editor yang sudah disiapkan dari GitHub
+     - `cd` masuk ke direktori hasil clone untuk melakukan kompilasi
+    
+  2. ```bash
+     g++ -static main.cpp -o budiman
+     ```
+     Penjelasan:
+     - `g++` adalah compiler C++
+     - `-static` menginstruksikan compiler untuk membuat binary statis, artinya binary tersebut tidak bergantung pada shared libraries saat dijalankan, sehingga dapat berjalan di berbagai sistem tanpa masalah dependensi
+     - `main.cpp` adalah file sumber program
+     - `-o budiman` menentukan nama output binary menjadi budiman
+    
+  3. ```bash
+     cp budiman ~/osboot/myramdisk/bin
+     ```
+     Penjelasan:
+     - Menyalin file binary budiman ke direktori `bin` di dalam `myramdisk`, sehingga binary text editor tersedia di sistem operasi yang akan dibuat
+
 
 - **Screenshot:**
 
-  `put your answer here`
+  ![image](https://github.com/user-attachments/assets/c6718b86-589d-4df5-9562-e1d75ae6b855)
+  ![image](https://github.com/user-attachments/assets/0364aec9-01f0-49c8-8930-4938749176d7)
 
+  
 ### Soal 10
 
 > Setelah seluruh fitur yang diminta Dosen dipenuhi dalam sistem operasi Budiman, sudah waktunya Budiman mengumpulkan tugasnya ini ke Dosen. Akan tetapi, Dosen Budiman tidak mau menerima pengumpulan selain dalam bentuk **.iso**. Untuk terakhir kalinya, Budiman meminta tolong kepadamu untuk mengubah seluruh konfigurasi sistem operasi yang telah kamu buat menjadi sebuah **file .iso**.
@@ -272,15 +678,87 @@ praktikan2:praktikan2
 
 - **Code:**
 
-  `put your answer here`
+  Langkah-langkah:
+  
+  1. Masuk ke direktori osboot
+     ```bash
+     cd osboot
+     ```
+  2. Buat struktur direktori ISO
+     ```bash
+     mkdir -p mylinuxiso/boot/grub
+     ```
+  3. Salin file kernel dan root filesystem
+     ```bash
+     cp bzImage mylinuxiso/boot
+     cp myramdisk.gz mylinuxiso/boot
+     ```
+  4. Buat file konfigurasi GRUB: Buat file grub.cfg di mylinuxiso/boot/grub dengan isi:
+     ```bash
+     set timeout=5
+     set default=0
 
+     menuentry "MyLinux" {
+       linux /boot/bzImage
+       initrd /boot/myramdisk.gz
+     }
+     ```
+  5. Buat file ISO bootable dengan jalankan perintah berikut di direktori osboot
+     ```bash
+     grub-mkrescue -o mylinux.iso mylinuxiso
+     ```
+     
 - **Explanation:**
 
-  `put your answer here`
+  1. ```bash
+     cd osboot
+     ```
+     Penjelasan:
+     - memastikan berada di folder utama tempat file kernel, ramdisk, dan konfigurasi ISO disiapkan
+    
+  2. ```bash
+     mkdir -p mylinuxiso/boot/grub
+     ```
+     Penjelasan:
+     - Membuat folder `mylinuxiso` sebagai root ISO
+     - Membuat subfolder `boot` untuk menyimpan kernel dan ramdisk
+     - Membuat subfolder `boot/grub` untuk menyimpan konfigurasi bootloader GRUB
+    
+  3. ```bash
+     cp bzImage mylinuxiso/boot
+     cp myramdisk.gz mylinuxiso/boot
+     ```
+     Penjelasan:
+     - `bzImage` adalah kernel Linux hasil kompilasi
+     - `myramdisk.gz` adalah image root filesystem (initramfs) yang sudah dikompresi
+     - Pada langkah ini, keduanya disalin ke folder boot dalam struktur ISO agar GRUB dapat memuatnya saat boot
+    
+  4. ```bash
+     set timeout=5
+     set default=0
+
+     menuentry "MyLinux" {
+       linux /boot/bzImage
+       initrd /boot/myramdisk.gz
+     }
+     ```
+     Penjelasan:
+     - `set timeout=5` menentukan waktu tunggu menu boot selama 5 detik
+     - `set default=0` memilih entri menu pertama sebagai default
+     - `menuentry` mendefinisikan opsi boot bernama "MyLinux" yang memuat kernel dan initramfs
+    
+  5. ```bash
+     grub-mkrescue -o mylinux.iso mylinuxiso
+     ```
+     Penjelasan:
+     - `grub-mkrescue` membuat image ISO bootable dari folder mylinuxiso
+     - `-o mylinux.iso` menentukan nama file ISO output
+
 
 - **Screenshot:**
 
-  `put your answer here`
+  ![image](https://github.com/user-attachments/assets/3ad07035-9632-47c4-9ab1-c37b94caedec)
+
 
 ---
 
