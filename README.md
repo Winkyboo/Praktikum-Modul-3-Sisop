@@ -1,9 +1,12 @@
-[![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/Eu-CByJh)
+Kami dari kelas Sistem Operasi D, kelompok D13 yang beranggotakan:
 |    NRP     |      Name      |
 | :--------: | :------------: |
-| 5025221000 | Student 1 Name |
-| 5025221000 | Student 2 Name |
-| 5025221000 | Student 3 Name |
+| 5025241089 | Rhea Debora Sianturi |
+| 5025241096 | Willy Marcelius |
+| 5025241113 | Rafa Huga Nirando |
+| 5025241124 | Melvan Hapianan Allo Ponglabba |
+
+Berikut hasil laporan praktikum Sistem Operasi modul 3
 
 # Praktikum Modul 3 _(Module 3 Lab Work)_
 
@@ -93,15 +96,22 @@ praktikan2:praktikan2
 
 - **Code:**
 
-  `put your answer here`
-
+  ## Pada active direktori ~/osboot/myramdisk, di terminal lakukan command ini
+  ```
+  chown 0:0 /root
+  chmod 700 /root
+  ```
 - **Explanation:**
 
   `put your answer here`
 
 - **Screenshot:**
 
-  `put your answer here`
+  # User lain selain root tidak bisa mengakses /root
+  ![image](https://github.com/user-attachments/assets/8ff83c31-d8f8-4663-aa1e-235f66a2d276)
+  ![image](https://github.com/user-attachments/assets/4c5bee4a-db37-442b-a75e-9c410743f1a7)
+  ![image](https://github.com/user-attachments/assets/d58f3bf5-0f54-441e-b3c9-944fb177f7f6)
+  ![image](https://github.com/user-attachments/assets/3fe09e39-1ab1-4e8b-8bf0-e82538e4dea7)
 
 ### Soal 5
 
@@ -113,15 +123,28 @@ praktikan2:praktikan2
 
 - **Code:**
 
-  `put your answer here`
-
+  ## Pada active direktori ~/osboot/myramdisk/home, di terminal lakukan command ini
+  ```
+  chown 1001:100 /Budiman
+  chown 1002:100 /guest
+  chown 1003:100 /praktikan1
+  chwon 1004:100 /praktikan2
+  chmod 700 /Budiman
+  chmod 700 /guest
+  chmod 700 /praktikan1
+  chmod 700 /praktikan2 
+  ```
 - **Explanation:**
 
   `put your answer here`
 
 - **Screenshot:**
 
-  `put your answer here`
+  # User hanya bisa mengakses dirinya sendiri dan tidak bisa mengakses user lain
+  ![image](https://github.com/user-attachments/assets/8e0fa0c5-c57e-45c6-bb3f-7517e52f8b8f)
+  ![image](https://github.com/user-attachments/assets/6e3be615-51d6-4ecd-bdb0-b9d95ea66d70)
+
+
 
 ### Soal 6
 
@@ -133,15 +156,40 @@ praktikan2:praktikan2
 
 - **Code:**
 
-  `put your answer here`
+  ## Pergi ke website https://www.asciiart.eu/text-to-ascii-art, lalu pilih jenis font yang diinginkan, setelah itu copy text to clipboard.
+  Setelah itu, pada direktori
+  ```
+  cd ~/osboot/myramdisk/etc
+  ```
+  ## Buat dua file bernama "profile"(nama ini harus "profile") dan "wackyboo"(nama ini bebas)       
+  ```
+  touch profile
+  touch wackyboo
+  ```
+  ## Pada file "wackyboo", paste text yang sudah dicopy dari ascii art generator tadi.
+  Lalu, edit file "profile" menjadi seperti ini
+  ```
+  #!/bin/bash
+  clear
+  cat /etc/wackyboo
+  ```
 
+  
 - **Explanation:**
 
   `put your answer here`
 
 - **Screenshot:**
 
-  `put your answer here`
+  Isi file "wackyboo"
+  ![image](https://github.com/user-attachments/assets/91d3e1d1-d06a-4413-b693-f119fe0f8fbb)
+
+  Isi file "profile"
+  ![image](https://github.com/user-attachments/assets/f7acf94b-bbcf-42fd-a4dd-e4d36c360fd1)
+
+  Tampilan saat login user
+  ![image](https://github.com/user-attachments/assets/19fbc729-88be-475c-80fd-03ae44c29bff)
+
 
 ### Soal 7
 
@@ -153,7 +201,13 @@ praktikan2:praktikan2
 
 - **Code:**
 
-  `put your answer here`
+   Edit file "profile" pada direktori ~/osboot/myramdisk/etc menjadi seperti ini:
+   ```
+   #!/bin/bash
+  clear
+  cat /etc/wackyboo
+  echo "Helloo $(whoami)"
+  ```
 
 - **Explanation:**
 
@@ -161,7 +215,12 @@ praktikan2:praktikan2
 
 - **Screenshot:**
 
-  `put your answer here`
+  Isi file "Profile"
+  ![image](https://github.com/user-attachments/assets/1c311973-9228-444b-869c-932dd526d14f)
+
+  Tampilan saat login user
+  
+  
 
 ### Soal 8
 
@@ -173,7 +232,7 @@ praktikan2:praktikan2
 
 - **Code:**
 
-  `put your answer here`
+  ## 
 
 - **Explanation:**
 
