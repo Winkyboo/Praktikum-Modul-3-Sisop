@@ -330,7 +330,7 @@ praktikan2:praktikan2
 
 - **Code:**
 
-  ## Pada active direktori ~/osboot/myramdisk, di terminal lakukan command ini
+  Pada active direktori ~/osboot/myramdisk, di terminal lakukan command ini
   ```
   chown 0:0 /root
   chmod 700 /root
@@ -352,7 +352,7 @@ praktikan2:praktikan2
 
 - **Screenshot:**
 
-  # User lain selain root tidak bisa mengakses /root
+  User lain selain root tidak bisa mengakses /root
   ![image](https://github.com/user-attachments/assets/8ff83c31-d8f8-4663-aa1e-235f66a2d276)
   ![image](https://github.com/user-attachments/assets/4c5bee4a-db37-442b-a75e-9c410743f1a7)
   ![image](https://github.com/user-attachments/assets/d58f3bf5-0f54-441e-b3c9-944fb177f7f6)
